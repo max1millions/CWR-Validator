@@ -9,6 +9,13 @@ from the selected library version, then CISAC transaction rules the grammar
 does not enforce are applied. A decode success with a rule violation is still
 a failed validation (`CWRRuleError`).
 
+PR, MR, and SR affiliation fields are lookup values from the vendored
+`cwr_society_code.csv`. `patch_cwr_tables()` adds Alltrack (`786`) and any
+codes in the `CWR_SOCIETY_CODE_MAP` environment variable (comma-separated
+`Society_Code_Map` values, zero-padded to 3 digits). `cwr_validate.py` in
+the parent `CWR-INTERFACE` directory sets that variable before it runs this
+CLI. A direct `validate_cwr.py` run without the variable still accepts `786`.
+
 ## HDR decode-time shims (`preprocess.py`)
 
 All shims run before calling the DataApi decoder. The on-disk file is never
