@@ -52,36 +52,38 @@ clean:
 
 # Source distribution.
 dist_source:
-	$(PYTHON) setup.py sdist
+	uv build --sdist
 
 # Binary distribution.
 dist_binary:
-	$(PYTHON) setup.py bdist
+	uv build --wheel
 
 # Install in local libraries repository
 install:
-	$(PYTHON) setup.py install
+	uv sync
 
 # Install the project requirements
 requirements:
-	pip install --upgrade -r requirements.txt
+	uv sync --group dev
  
 # Pypi registration.
 pypi_reg:
-	$(PYTHON) setup.py register -r pypi
- 
+	uv publish
+
 # Pypitest registration.
 pypitest_reg:
-	$(PYTHON) setup.py register -r testpypi
- 
+	uv publish --publish-url https://test.pypi.org/legacy/
+
 # Pypi deployment.
 pypi:
-	$(PYTHON) setup.py sdist upload -r pypi
- 
+	uv build
+	uv publish
+
 # Pypitest deployment.
 pypitest:
-	$(PYTHON) setup.py sdist upload -r testpypi
+	uv build
+	uv publish --publish-url https://test.pypi.org/legacy/
 
 # Tests suite.
 test:
-	tox
+	uv run pytest

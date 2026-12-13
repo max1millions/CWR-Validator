@@ -56,7 +56,7 @@ to `MTX` if it has lyrics.
 
 - Python 3.11+
 - Local CWR DataApi checkouts for v2.1 and v2.2 (see **Library paths** below)
-- `pyparsing` and `pyyaml` (installed via `requirements.txt`)
+- `pyparsing` and `pyyaml` (installed by `uv sync`)
 
 ## Quick start
 
@@ -64,17 +64,12 @@ One-time setup (from the CWR-Validator project root):
 
 ```bash
 cd CWR-Validator
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
+uv sync
 ```
 
-Use `.venv/bin/python` (or `python3` if dependencies are installed globally). On macOS, bare `python` is often unavailable.
+Use `.venv/bin/python` (or `uv run python`). On macOS, bare `python` is often unavailable.
 
-Optional — install the `validate-cwr` console script:
-
-```bash
-.venv/bin/pip install -e .
-```
+`uv sync` installs the package in the project environment, including the `validate-cwr` console script.
 
 ## Validate CWR files
 
@@ -123,7 +118,7 @@ Run these from the CWR-Validator project root unless noted. Library paths defaul
 .venv/bin/python validate_cwr.py --json tests/fixtures/sample_v21.V21
 ```
 
-**Console script** (after `.venv/bin/pip install -e .`):
+**Console script** (after `uv sync`):
 
 ```bash
 validate-cwr path/to/file.V22
@@ -160,8 +155,8 @@ Paths may be absolute or relative to the CWR-Validator submodule root. See
 ## Development
 
 ```bash
-.venv/bin/pip install -r requirements.txt
-.venv/bin/pytest
+uv sync --group dev
+uv run pytest
 ```
 
 Optional integration tests (`pytest -m integration`) decode a built-in v2.1
