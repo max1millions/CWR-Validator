@@ -67,7 +67,7 @@ cd CWR-Validator
 uv sync
 ```
 
-Use `.venv/bin/python` (or `uv run python`). On macOS, bare `python` is often unavailable.
+Run the validator with `uv run python` from this directory.
 
 `uv sync` installs the package in the project environment, including the `validate-cwr` console script.
 
@@ -78,44 +78,44 @@ Run these from the CWR-Validator project root unless noted. Library paths defaul
 **v2.1 fixture** (bundled sample that should pass):
 
 ```bash
-.venv/bin/python validate_cwr.py tests/fixtures/sample_v21.V21
+uv run python validate_cwr.py tests/fixtures/sample_v21.V21
 ```
 
 **v2.2 file** (any `.V22` on disk):
 
 ```bash
-.venv/bin/python validate_cwr.py path/to/file.V22
+uv run python validate_cwr.py path/to/file.V22
 ```
 
 **Force version** (when extension is missing or you want to override):
 
 ```bash
-.venv/bin/python validate_cwr.py --version 2.1 tests/fixtures/sample_v21.V21
-.venv/bin/python validate_cwr.py --version 2.2 path/to/file.V22
+uv run python validate_cwr.py --version 2.1 tests/fixtures/sample_v21.V21
+uv run python validate_cwr.py --version 2.2 path/to/file.V22
 ```
 
 **Multiple files in one run:**
 
 ```bash
-.venv/bin/python validate_cwr.py tests/fixtures/sample_v21.V21 path/to/file.V22
+uv run python validate_cwr.py tests/fixtures/sample_v21.V21 path/to/file.V22
 ```
 
 **Verbose** (group and transaction counts on success):
 
 ```bash
-.venv/bin/python validate_cwr.py -v tests/fixtures/sample_v21.V21
+uv run python validate_cwr.py -v tests/fixtures/sample_v21.V21
 ```
 
 **Quiet** (print failures only):
 
 ```bash
-.venv/bin/python validate_cwr.py -q path/to/*.V22
+uv run python validate_cwr.py -q path/to/*.V22
 ```
 
 **JSON output** (one array of result objects):
 
 ```bash
-.venv/bin/python validate_cwr.py --json tests/fixtures/sample_v21.V21
+uv run python validate_cwr.py --json tests/fixtures/sample_v21.V21
 ```
 
 **Console script** (after `uv sync`):
